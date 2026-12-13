@@ -4,12 +4,12 @@
 
 **Hit `localhost:3000` as if it were always running — even when the real service lives on another machine.**
 
-[![Go](https://img.shields.io/badge/Go-1.26.10%2B-00ADD8?logo=go&logoColor=white)](https://go.dev)
-[![Platforms](https://img.shields.io/badge/platforms-Linux%20·%20macOS%20·%20Windows%20·%20FreeBSD-555)](#-platforms)
-[![Single binary](https://img.shields.io/badge/deploy-single%20static%20binary-2ea043)](#-install)
-[![License](https://img.shields.io/badge/license-MIT-blue)](#-license)
+[![Go](https://img.shields.io/badge/Go-1.26.12%2B-00ADD8?logo=go&logoColor=white)](https://go.dev)
+[![Platforms](https://img.shields.io/badge/platforms-Linux%20·%20macOS%20·%20Windows%20·%20FreeBSD-555)](#platforms)
+[![Single binary](https://img.shields.io/badge/deploy-single%20static%20binary-2ea043)](#install)
+[![License](https://img.shields.io/badge/license-MIT-blue)](#license)
 
-<img src="docs/mole-desktop.gif" alt="mole desktop app — live tunnel and connection log, the Nodes map, and file transfers" width="920">
+[Quickstart](#quickstart) · [Commands](#commands) · [Configuration](#config-reference) · [Contributing](#contributing)
 
 </div>
 
@@ -19,7 +19,8 @@
 ports through it to the same ports on the remote. With auto-discovery, it
 checks the remote's TCP listeners or probes a configured port list when
 listener enumeration is unavailable. Run it in the background to pick up new
-dev servers as they start.
+dev servers as they start. The CLI and daemon work independently of the optional
+[desktop app](desktop/README.md).
 
 ```
 ┌────────────┐      one SSH connection        ┌────────────────────┐
@@ -30,7 +31,7 @@ dev servers as they start.
                            │  mole runs here, on your laptop
 ```
 
-## ✨ Features
+## Features
 
 | | |
 |---|---|
@@ -47,7 +48,7 @@ dev servers as they start.
 | 🎨 **Beautiful logs** | `mole logs` renders the daemon log with colour level badges, a green `FORWARD` badge, and `(×N)` collapsing of repeats. |
 | 📦 **Single binary** | No separate runtime or `node_modules`; daemon mode uses the same executable. |
 
-## 🎨 Beautiful logs
+## Logs
 
 `mole logs` renders the daemon's structured log with coloured level badges, a
 distinct green **FORWARD** badge when a port starts forwarding and a burnt-orange
@@ -58,7 +59,7 @@ distinct green **FORWARD** badge when a port starts forwarding and a burnt-orang
   <img src="docs/mole-logs.png" alt="mole logs — colourised daemon log with level badges, a green FORWARD badge, an UNFWD badge, and (×N) collapsing" width="920">
 </div>
 
-## 🚀 Quickstart
+## Quickstart
 
 Install on **Windows** with PowerShell 5.1 or newer:
 
@@ -110,7 +111,7 @@ mole up --remote devlabs -d
 The `-d` flag starts mole in the background. Run `mole init` if you want to
 create a config interactively.
 
-## 🧰 Commands
+## Commands
 
 | Command | What it does |
 |---------|--------------|
@@ -136,7 +137,7 @@ create a config interactively.
 | `mole update` | Update in place to the latest release (`-version` pins one, `-branch` builds a branch). |
 | `mole version` · `mole help` | The obvious. |
 
-## 📦 Install
+## Install
 
 ### Installers
 
@@ -174,7 +175,7 @@ installer prints a `PATH` hint when needed.
 
 To install from a local clone, run `./scripts/install.sh` on Unix or
 `.\scripts\install.ps1` in PowerShell; both build from source. Source builds
-need Git and Go 1.26.10+; the Unix installer downloads that Go into
+need Git and Go 1.26.12+; the Unix installer downloads that Go into
 `~/.cache/mole/go` when yours is missing or older (`MOLE_NO_GO_DOWNLOAD=1`
 refuses to). The Unix installer also builds from source when `MOLE_VERSION` is
 a branch or another ref that is not a `vX.Y.Z` release, when `MOLE_REPO` points
@@ -208,7 +209,7 @@ environment variable accepts the full path to `mole.exe`.
 
 ### Other ways to install
 
-With Go 1.26.10+:
+With Go 1.26.12+:
 
 ```bash
 go install github.com/Luqueee/mole/cmd/mole@latest
@@ -297,7 +298,7 @@ set up (with `mole service uninstall` when the installed mole has it, else with
 service of the user who ran `sudo`. On Windows, run `.\scripts\uninstall.ps1` from a clone. For a `go install`
 setup, remove the binary from `$(go env GOPATH)/bin`.
 
-## 🛠️ Usage
+## Usage
 
 ### Foreground vs background
 
@@ -857,7 +858,7 @@ Useful `init` flags: `-global`, `-print`, `-no-prompt`, `-yes`, `-test`,
 `MOLE_REMOTE`, `MOLE_PORTS`, `MOLE_AUTO_DISCOVER`, `MOLE_CONFIG_PATH`,
 `MOLE_GLOBAL`.
 
-## 📖 CLI reference
+## CLI reference
 
 ```text
 mole up [flags]
@@ -901,7 +902,7 @@ mole update [-version REF] [-dry-run] [-no-verify]
 mole version · mole help
 ```
 
-## ⚙️ Config reference
+## Config reference
 
 | Field            | Type   | Default              | Notes                                              |
 |------------------|--------|----------------------|----------------------------------------------------|
@@ -934,7 +935,7 @@ Fallback `discover_ports`:
 6006 8000 8080 8081 8443 9000 9090
 ```
 
-## 🔬 How it works
+## How it works
 
 1. Open **one** SSH client connection to the remote (ssh-agent or `~/.ssh/id_*`
    keys; aliases resolved via `ssh -G`).
@@ -950,7 +951,7 @@ State (pidfile, instance lock `mole.lock`, background log) lives in
 `~/.local/state/mole/` on Unix (honouring `XDG_STATE_HOME`) and
 `%LOCALAPPDATA%\mole\` on Windows.
 
-## 💻 Platforms
+## Platforms
 
 Single static Go binary — **Linux**, **macOS**, **Windows**, **FreeBSD** (amd64 & arm64).
 SSH auth is native per platform:
@@ -959,7 +960,7 @@ SSH auth is native per platform:
 - **Windows** — ssh-agent over the OpenSSH named pipe
   (`\\.\pipe\openssh-ssh-agent`).
 
-## ⚠️ Limitations
+## Limitations
 
 - **Host keys are verified** against `~/.ssh/known_hosts` (or the known-hosts
   files an alias's ssh_config selects). Unknown hosts are trusted on first use
@@ -985,7 +986,14 @@ SSH auth is native per platform:
   a name whose port can't be bound answers `SERVFAIL` rather than being
   published half-working.
 
-## 🧑‍💻 Development
+## Contributing
+
+Contributions are welcome, including bug reports, documentation, and code.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, checks, and
+pull request guidance. Use the [issue tracker](https://github.com/Luqueee/mole/issues)
+to report a bug or propose a change.
+
+## Development
 
 ```bash
 make build      # → ./dist/mole
@@ -1035,6 +1043,6 @@ gh attestation verify mole_0.9.0_linux_amd64.tar.gz --repo Luqueee/mole
 The desktop app is released separately from `desktop-v*` tags by
 `.github/workflows/desktop-bundles.yml`; those releases are never marked latest.
 
-## 📄 License
+## License
 
-MIT.
+[MIT](LICENSE).
