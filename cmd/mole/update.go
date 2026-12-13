@@ -125,7 +125,7 @@ func runUpdate(args []string) int {
 	if runtime.GOOS == "windows" && (os.Getenv("MOLE_SRC") != "" || *branch != "") {
 		if _, err := exec.LookPath("go"); err != nil {
 			fmt.Fprintln(os.Stderr, cRed("  ✗ update:", color), "'go' is not installed or not on PATH.")
-			fmt.Fprintln(os.Stderr, "        Install Go 1.26.10+ from https://go.dev/dl/ and re-run.")
+			fmt.Fprintln(os.Stderr, "        Install Go 1.26.12+ from https://go.dev/dl/ and re-run.")
 			return 1
 		}
 	}

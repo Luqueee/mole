@@ -28,7 +28,7 @@ or openssl) — no git, no Go. When the GitHub CLI is installed and signed in,
 `install.sh` also runs `gh attestation verify` on the archive (see
 `MOLE_ATTESTATION`).
 
-`install.sh` builds from source instead (git and Go 1.26.10+; Go is downloaded
+`install.sh` builds from source instead (git and Go 1.26.12+; Go is downloaded
 into `~/.cache/mole/go` when missing or too old) when it runs inside a mole
 clone, for `MOLE_SRC`, for `MOLE_REPO`, for a `MOLE_VERSION` that is not a
 `vX.Y.Z` release tag (a branch, say), and when the release has no archive for

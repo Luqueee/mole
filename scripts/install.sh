@@ -147,7 +147,7 @@ What this script does:
      curl or wget, tar, and sha256sum or shasum; no git or Go. Inside a mole
      clone, for MOLE_SRC or MOLE_REPO, for a MOLE_VERSION that is not a
      vX.Y.Z release tag, and when a release has no archive for this platform,
-     it builds from source instead (git and Go 1.26.10+).
+     it builds from source instead (git and Go 1.26.12+).
   2. A source build runs `go build -trimpath`. If Go is missing or too old,
      it downloads the version the source needs (checked against go.dev's
      checksum) into ~/.cache/mole/go; MOLE_NO_GO_DOWNLOAD=1 refuses to.
@@ -662,7 +662,7 @@ build_from_source() {
 		export GOTOOLCHAIN=local
 		ok "using $GO_BIN"
 	fi
-	[ -n "$GO_BIN" ] || die "'go' is not installed. Install Go ${GO_WANT:-1.26.10}+ from https://go.dev/dl/ and re-run."
+	[ -n "$GO_BIN" ] || die "'go' is not installed. Install Go ${GO_WANT:-1.26.12}+ from https://go.dev/dl/ and re-run."
 
 	# Say where the binary comes from, so `mole version` shows the branch and
 	# commit that was installed (stamped with -ldflags; empty without git).

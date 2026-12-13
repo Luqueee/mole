@@ -1,6 +1,6 @@
 module github.com/Luqueee/mole/desktop
 
-go 1.26.10
+go 1.26.12
 
 require (
 	github.com/wailsapp/wails/v3 v3.0.0-beta.34
